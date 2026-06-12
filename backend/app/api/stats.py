@@ -1,6 +1,6 @@
 from fastapi import APIRouter
-from app.core.config import UPLOAD_DIR
 from app.repository.vector_store import _get_vectorstore
+from app.core.config import UPLOAD_DIR, LLM_MODEL
 
 router = APIRouter(prefix="/api")
 
@@ -20,5 +20,5 @@ def get_stats():
     return {
         "documents": doc_count,
         "chunks": chunk_count,
-        "model": "llama3",
+        "model": LLM_MODEL,
     }

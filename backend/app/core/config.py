@@ -15,7 +15,7 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 # 模型配置
 EMBEDDING_MODEL = "bge-m3"             # 向量化模型
-LLM_MODEL = "llama3"                    # 对话模型
+LLM_MODEL = "qwen2.5:3b"                    # 对话模型
 OLLAMA_BASE_URL = "http://localhost:11434"  # Ollama 服务地址
 
 # Chroma 配置

@@ -12,8 +12,8 @@ Aurora 是一个前后端分离的 RAG（检索增强生成）系统，帮助你
 | 前端 | Next.js 14 + Tailwind CSS + shadcn/ui |
 | 后端 | FastAPI (Python 3.11) |
 | 向量库 | ChromaDB |
-| LLM | Ollama（llama3 / qwen2.5) |
-| Embedding | bge-m3 / nomic-embed-text |
+| LLM | Ollama（qwen2.5:3b / llama3） |
+| Embedding | Ollama（bge-m3 / nomic-embed-text） |
 
 ## 项目结构
 
@@ -73,7 +73,7 @@ npm install
 
 ### 启动
 
-双击 `start.bat`，或手动分三个终端启动：
+双击 `start.bat`，或手动分终端启动：
 
 ```bash
 # 终端 1：Ollama
@@ -82,14 +82,22 @@ ollama serve
 # 终端 2：后端
 cd backend
 .venv\Scripts\activate
+set CUDA_VISIBLE_DEVICES=
+set NO_PROXY=localhost,127.0.0.1
 uvicorn main:app --reload --port 8000
 
 # 终端 3：前端
 cd frontend
 npm run dev
+
+# 终端 4：Nginx（可选，合并端口用）
+cd D:\nginx-1.31.1
+nginx.exe
 ```
 
-访问 `http://localhost:3000`
+访问：
+- `http://localhost:3000`（前端直连）
+- `http://localhost:8888`（通过 Nginx，前后端同源）
 
 ## 功能列表
 
@@ -100,10 +108,12 @@ npm run dev
 - [x] SSE 流式对话
 - [x] 多轮对话记忆
 - [x] Dashboard 实时统计
-- [ ] 文档删除管理
-- [ ] Agent 自主决策
-- [ ] MCP 协议接入
-- [ ] 外部网络部署
+- [x] 文档删除管理
+- [x] 关键词路由检索（代替 Agent，稳定可靠）
+- [x] 外部网络部署（Nginx + 花生壳）✅
+- [ ] 模型管理与显存监控
+- [ ] 知识库按分类展示
+- [ ] Agent + MCP
 
 ## API 接口
 
@@ -113,6 +123,9 @@ npm run dev
 | /api/stats | GET | 系统统计 |
 | /api/upload | POST | 上传文档 |
 | /api/documents | GET | 文档列表 |
+| /api/documents/{filename} | DELETE | 删除文档 |
+| /api/preview | POST | 切分预览 |
+| /api/confirm | POST | 确认入库 |
 | /api/crawl | POST | 网页抓取 |
 | /api/chat | POST | SSE 流式聊天 |
 

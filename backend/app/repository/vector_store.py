@@ -1,6 +1,10 @@
+import os
 from langchain_chroma import Chroma
 from langchain_ollama import OllamaEmbeddings
 from langchain_core.documents import Document
+
+# 强制 httpx 不走代理连接本地
+os.environ.setdefault("NO_PROXY", "localhost,127.0.0.1,::1")
 
 from app.core.config import (
     EMBEDDING_MODEL,
@@ -28,6 +32,14 @@ def add_documents(docs: list[Document]) -> None:
     vectorstore = _get_vectorstore()
     vectorstore.add_documents(docs)
 
+def delete_by_source(source: str) -> None:
+    """根据来源路径删除对应的文档块"""
+    vectorstore = _get_vectorstore()
+    # 先按 metadata 中的 source 过滤出文档 id
+    results = vectorstore.get(where={"source": source})
+    ids = results.get("ids", [])
+    if ids:
+        vectorstore.delete(ids=ids)
 
 def similarity_search(query: str, k: int = 3) -> list[Document]:
     """检索与 query 最相似的 k 个文档块"""

@@ -13,6 +13,7 @@ charset-normalizer==3.4.7
 chromadb==1.5.9
 click==8.4.1
 colorama==0.4.6
+distro==1.9.0
 docx2txt==0.9
 durationpy==0.10
 fastapi==0.136.3
@@ -32,11 +33,13 @@ httpx-sse==0.4.3
 huggingface_hub==1.17.0
 idna==3.18
 importlib_resources==7.1.0
+jiter==0.15.0
 jsonpatch==1.33
 jsonpointer==3.1.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 kubernetes==36.0.2
+langchain==1.3.7
 langchain-chroma==1.1.0
 langchain-classic==1.0.7
 langchain-community==0.4.2
@@ -44,6 +47,10 @@ langchain-core==1.4.0
 langchain-ollama==1.1.0
 langchain-protocol==0.0.16
 langchain-text-splitters==1.1.2
+langgraph==1.2.4
+langgraph-checkpoint==4.1.1
+langgraph-prebuilt==1.1.0
+langgraph-sdk==0.4.2
 langsmith==0.8.9
 markdown-it-py==4.2.0
 mdurl==0.1.2
@@ -53,6 +60,7 @@ numpy==2.4.6
 oauthlib==3.3.1
 ollama==0.6.2
 onnxruntime==1.26.0
+openai==2.41.1
 opentelemetry-api==1.42.1
 opentelemetry-exporter-otlp-proto-common==1.42.1
 opentelemetry-exporter-otlp-proto-grpc==1.42.1
@@ -60,6 +68,7 @@ opentelemetry-proto==1.42.1
 opentelemetry-sdk==1.42.1
 opentelemetry-semantic-conventions==0.63b1
 orjson==3.11.9
+ormsgpack==1.12.2
 overrides==7.7.0
 packaging==26.2
 propcache==0.5.2
@@ -84,6 +93,7 @@ rich==15.0.0
 rpds-py==2026.5.1
 shellingham==1.5.4
 six==1.17.0
+sniffio==1.3.1
 soupsieve==2.8.4
 SQLAlchemy==2.0.50
 starlette==1.2.1
@@ -98,7 +108,7 @@ uuid_utils==0.16.0
 uvicorn==0.49.0
 watchfiles==1.2.0
 websocket-client==1.9.0
-websockets==16.0
+websockets==15.0.1
 xxhash==3.7.0
 yarl==1.24.2
 zstandard==0.25.0
